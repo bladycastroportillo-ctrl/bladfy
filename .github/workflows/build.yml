@@ -1,0 +1,44 @@
+name: build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Preparar fuentes
+        run: |
+          if [ -f HydraESP.zip ]; then
+            ditto -x -k HydraESP.zip .
+          fi
+          if [ -d hydraesp ]; then
+            echo "SRC=hydraesp" >> "$GITHUB_ENV"
+          else
+            echo "SRC=." >> "$GITHUB_ENV"
+          fi
+
+      - name: Instalar Theos
+        run: |
+          brew install ldid xz dpkg || true
+          git clone --recursive --depth 1 https://github.com/theos/theos.git "$HOME/theos"
+          echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
+          echo "THEOS_PACKAGE_SCHEME=roothide" >> "$GITHUB_ENV"
+
+      - name: Compilar backend
+        run: make -C "$SRC/backend" clean all
+
+      - name: Compilar tweak
+        run: make -C "$SRC/frontend" clean package
+
+      - name: Subir artefactos
+        uses: actions/upload-artifact@v4
+        with:
+          name: hydraesp
+          if-no-files-found: error
+          path: |
+            **/backend/hydraesp
+            **/frontend/packages/*.deb
