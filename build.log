@@ -1,5 +1,5 @@
 == diagnostico ==
-Darwin iad20-eo1205-fa236a34-78c0-4c2e-af89-0a56e376d48e-C67F49BFEAEC.local 25.6.0 Darwin Kernel Version 25.6.0: Mon Oct 12 00:39:04 PDT 2026; root:xnu-12377.161.15.701.48~2/RELEASE_ARM64_VMAPPLE arm64
+Darwin iad20-fj924-bc524fa0-b4d8-4c97-a864-aa050a53735f-1ABC2C63A800.local 25.6.0 Darwin Kernel Version 25.6.0: Mon Oct 12 00:39:04 PDT 2026; root:xnu-12377.161.15.701.48~2/RELEASE_ARM64_VMAPPLE arm64
 Apple clang version 21.0.0 (clang-2100.1.1.101)
 Target: arm64-apple-darwin25.6.0
 Thread model: posix
@@ -16,17 +16,153 @@ SRC=hydraesp THEOS=/Users/runner/work/bladfy/bladfy/theos
 [0;36m==> [1;36mNotice:[m Build may be slow as Theos isn’t using all available CPU cores on this computer. Consider upgrading GNU Make: https://theos.dev/docs/parallel-building
 [1;31m> [1;3;39mMaking all for tool hydraesp…[m
 [0;32m==> [1;39mCompiling src/aim.c (arm64)…[m
-[1msrc/aim.c:110:33: [0m[0;1;31merror: [0m[1massigning to 'vec3_t' from incompatible type 'const hydra_vec3'[0m
-  110 |                 g_vel[slot].pos = ctx->players[i].pos;[0m
-      | [0;1;32m                                ^ ~~~~~~~~~~~~~~~~~~~
-[0m[1msrc/aim.c:116:25: [0m[0;1;31merror: [0m[1massigning to 'vec3_t' from incompatible type 'const hydra_vec3'[0m
-  116 |         g_vel[slot].pos = ctx->players[i].pos;[0m
-      | [0;1;32m                        ^ ~~~~~~~~~~~~~~~~~~~
-[0m[1msrc/aim.c:147:16: [0m[0;1;31merror: [0m[1minitializing 'vec3_t' with an expression of incompatible type 'const hydra_vec3'[0m
-  147 |         vec3_t bone = p->pos;[0m
-      | [0;1;32m               ^      ~~~~~~
-[0m3 errors generated.
-make[3]: *** [/Users/runner/work/bladfy/bladfy/hydraesp/backend/.theos/obj/debug/arm64/src/aim.c.272b8db9.o] Error 1
-make[2]: *** [/Users/runner/work/bladfy/bladfy/hydraesp/backend/.theos/obj/debug/arm64/hydraesp] Error 2
-make[1]: *** [internal-tool-all_] Error 2
-make: *** [hydraesp.all.tool.variables] Error 2
+[0;32m==> [1;39mCompiling src/config.c (arm64)…[m
+[0;32m==> [1;39mCompiling src/game.c (arm64)…[m
+[0;32m==> [1;39mCompiling src/jb.c (arm64)…[m
+[0;32m==> [1;39mCompiling src/main.c (arm64)…[m
+[0;32m==> [1;39mCompiling src/memory.c (arm64)…[m
+[0;32m==> [1;39mCompiling src/socket.c (arm64)…[m
+[0;33m==> [1;39mLinking tool hydraesp (arm64)…[m
+ld: warning: -multiply_defined is obsolete
+[0;34m==> [1;39mGenerating debug symbols for hydraesp…[m
+[0;32m==> [1;39mCompiling src/aim.c (arm64e)…[m
+[0;32m==> [1;39mCompiling src/config.c (arm64e)…[m
+[0;32m==> [1;39mCompiling src/game.c (arm64e)…[m
+[0;32m==> [1;39mCompiling src/jb.c (arm64e)…[m
+[0;32m==> [1;39mCompiling src/main.c (arm64e)…[m
+[0;32m==> [1;39mCompiling src/memory.c (arm64e)…[m
+[0;32m==> [1;39mCompiling src/socket.c (arm64e)…[m
+[0;33m==> [1;39mLinking tool hydraesp (arm64e)…[m
+ld: warning: -multiply_defined is obsolete
+[0;34m==> [1;39mGenerating debug symbols for hydraesp…[m
+[0;34m==> [1;39mMerging tool hydraesp…[m
+[0;34m==> [1;39mSigning hydraesp…[m
+cp "/Users/runner/work/bladfy/bladfy/hydraesp/backend/.theos/obj/debug/hydraesp" ./hydraesp
+[0;36m==> [1;39mCleaning…[m
+[0;36m==> [1;36mNotice:[m Build may be slow as Theos isn’t using all available CPU cores on this computer. Consider upgrading GNU Make: https://theos.dev/docs/parallel-building
+[1;31m> [1;3;39mMaking all for tweak HydraESP…[m
+[0;31m==> [1;39mPreprocessing src/hook.x…[m
+[0;32m==> [1;39mCompiling src/hook.x (arm64)…[m
+[0;32m==> [1;39mCompiling src/overlay.m (arm64)…[m
+[0;32m==> [1;39mCompiling src/math.c (arm64)…[m
+While building module 'UIKit' imported from src/pch.h:3:
+While building module 'Foundation' imported from /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIKit.h:8:
+In file included from <module-includes>:1:
+In file included from /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/Foundation.framework/Headers/Foundation.h:9:
+[1m/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:617:1: [0m[0;1;31merror: [0m[1mexpected identifier or '('[0m
+  617 | @class NSString, Protocol;[0m
+      | [0;1;32m^
+[0m[1m/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:619:9: [0m[0;1;31merror: [0m[1munknown type name 'NSString'[0m
+  619 | typedef NSString * NSExceptionName NS_TYPED_EXTENSIBLE_ENUM;[0m
+      | [0;1;32m        ^
+[0m[1m/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:620:9: [0m[0;1;31merror: [0m[1munknown type name 'NSString'[0m
+  620 | typedef NSString * NSRunLoopMode NS_TYPED_EXTENSIBLE_ENUM;[0m
+      | [0;1;32m        ^
+[0m[1m/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:622:19: [0m[0;1;31merror: [0m[1munknown type name 'NSString'[0m
+  622 | FOUNDATION_EXPORT NSString *NSStringFromSelector(SEL aSelector);[0m
+      | [0;1;32m                  ^
+[0m[1m/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:623:44: [0m[0;1;31merror: [0m[1munknown type name 'NSString'[0m
+  623 | FOUNDATION_EXPORT SEL NSSelectorFromString(NSString *aSelectorName);[0m
+      | [0;1;32m                                           ^
+[0m[1m/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:625:19: [0m[0;1;31merror: [0m[1munknown type name 'NSString'[0m
+  625 | FOUNDATION_EXPORT NSString *NSStringFromClass(Class aClass);[0m
+      | [0;1;32m                  ^
+[0m[1m/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:626:53: [0m[0;1;31merror: [0m[1munknown type name 'NSString'[0m
+  626 | FOUNDATION_EXPORT Class _Nullable NSClassFromString(NSString *aClassName);[0m
+      | [0;1;32m                                                    ^
+[0m[1m/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:628:19: [0m[0;1;31merror: [0m[1munknown type name 'NSString'[0m
+  628 | FOUNDATION_EXPORT NSString *NSStringFromProtocol(Protocol *proto) API_AVAILABLE(macos(10.5), ios(2.0), watchos(2.0), tvos(9.0));[0m
+      | [0;1;32m                  ^
+[0m[1m/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:629:61: [0m[0;1;31merror: [0m[1munknown type name 'NSString'[0m
+  629 | FOUNDATION_EXPORT Protocol * _Nullable NSProtocolFromString(NSString *namestr) API_AVAILABLE(macos(10.5), ios(2.0), watchos(2.0), tvos(9.0));[0m
+      | [0;1;32m                                                            ^
+[0m[1m/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:633:30: [0m[0;1;31merror: [0m[1munknown type name 'NSString'[0m
+  633 | FOUNDATION_EXPORT void NSLog(NSString *format, ...) NS_FORMAT_FUNCTION(1,2) NS_NO_TAIL_CALL;[0m
+      | [0;1;32m                             ^
+[0m[1m/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:633:53: [0m[0;1;31merror: [0m[1mformat argument not a string type[0m
+  633 | FOUNDATION_EXPORT void NSLog(NSString *format, ...) NS_FORMAT_FUNCTION(1,2) NS_NO_TAIL_CALL;[0m
+      | [0;1;32m                             ~~~~~~~~~~~~~~~~       ^                  ~
+[0m[1m/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:94:49: [0m[0;1;36mnote: [0mexpanded from macro 'NS_FORMAT_FUNCTION'[0m
+   94 |         #define NS_FORMAT_FUNCTION(F,A) __attribute__((format(__NSString__, F, A)))[0m
+      | [0;1;32m                                                       ^                    ~
+[0m[1m/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:634:31: [0m[0;1;31merror: [0m[1munknown type name 'NSString'[0m
+  634 | FOUNDATION_EXPORT void NSLogv(NSString *format, va_list args) NS_FORMAT_FUNCTION(1,0) NS_NO_TAIL_CALL;[0m
+      | [0;1;32m                              ^
+[0m[1m/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:634:63: [0m[0;1;31merror: [0m[1mformat argument not a string type[0m
+  634 | FOUNDATION_EXPORT void NSLogv(NSString *format, va_list args) NS_FORMAT_FUNCTION(1,0) NS_NO_TAIL_CALL;[0m
+      | [0;1;32m                              ~~~~~~~~~~~~~~~~                ^                  ~
+[0m[1m/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:94:49: [0m[0;1;36mnote: [0mexpanded from macro 'NS_FORMAT_FUNCTION'[0m
+   94 |         #define NS_FORMAT_FUNCTION(F,A) __attribute__((format(__NSString__, F, A)))[0m
+      | [0;1;32m                                                       ^                    ~
+[0mWhile building module 'UIKit' imported from src/pch.h:3:
+While building module 'Foundation' imported from /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIKit.h:8:
+In file included from <module-includes>:1:
+In file included from /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/Foundation.framework/Headers/Foundation.h:9:
+In file included from /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:9:
+[1m/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/include/ObjectiveC.modulemap:18:10: [0m[0;1;31merror: [0m[1mmodule 'ObjectiveC.NSObject' requires feature 'objc'[0m
+   18 |   module NSObject {[0m
+      | [0;1;32m         ^
+[0m[1m/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObject.h:5:9: [0m[0;1;36mnote: [0msubmodule of top-level module 'ObjectiveC' implicitly imported here[0m
+    5 | #import <objc/NSObject.h>[0m
+      | [0;1;32m        ^
+[0mWhile building module 'UIKit' imported from src/pch.h:3:
+While building module 'Foundation' imported from /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIKit.h:8:
+In file included from <module-includes>:1:
+In file included from /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/Foundation.framework/Headers/Foundation.h:11:
+In file included from /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSArray.h:5:
+In file included from /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObject.h:7:
+[1m/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSZone.h:9:1: [0m[0;1;31merror: [0m[1mexpected identifier or '('[0m
+    9 | @class NSString;[0m
+      | [0;1;32m^
+[0m[1m/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSZone.h:19:63: [0m[0;1;31merror: [0m[1munknown type name 'NSString'[0m
+   19 | FOUNDATION_EXPORT void NSSetZoneName(NSZone * _Nullable zone, NSString *name)NS_SWIFT_UNAVAILABLE("Zone-based memory management is unavailable");[0m
+      | [0;1;32m                                                              ^
+[0m[1m/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSZone.h:20:19: [0m[0;1;31merror: [0m[1munknown type name 'NSString'[0m
+   20 | FOUNDATION_EXPORT NSString *NSZoneName(NSZone * _Nullable zone) NS_SWIFT_UNAVAILABLE("Zone-based memory management is unavailable");[0m
+      | [0;1;32m                  ^
+[0mWhile building module 'UIKit' imported from src/pch.h:3:
+While building module 'Foundation' imported from /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIKit.h:8:
+In file included from <module-includes>:1:
+In file included from /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/Foundation.framework/Headers/Foundation.h:11:
+In file included from /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSArray.h:5:
+[1m/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObject.h:9:1: [0m[0;1;31merror: [0m[1mexpected identifier or '('[0m
+    9 | @class NSInvocation, NSMethodSignature, NSCoder, NSString, NSEnumerator;[0m
+      | [0;1;32m^
+[0m[1m/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObject.h:10:1: [0m[0;1;31merror: [0m[1mexpected identifier or '('[0m
+   10 | @class Protocol;[0m
+      | [0;1;32m^
+[0m[0;1;31mfatal error: [0m[1mtoo many errors emitted, stopping now [-ferror-limit=][0m
+While building module 'UIKit' imported from src/pch.h:3:
+In file included from <module-includes>:1:
+[1m/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIKit.h:8:9: [0m[0;1;31mfatal error: [0m[1mcould not build module 'Foundation'[0m
+    8 | #import <Foundation/Foundation.h>[0m
+      | [0;1;32m ~~~~~~~^
+[0mWhile building module 'UIKit' imported from src/pch.h:3:
+While building module 'UIUtilities' imported from /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIKitDefines.h:10:
+In file included from <module-includes>:1:
+[1m/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/SubFrameworks/UIUtilities.framework/Headers/UICoordinateSpace.h:8:9: [0m[0;1;31mfatal error: [0m[1mcould not build module 'Foundation'[0m
+    8 | #import <Foundation/Foundation.h>[0m
+      | [0;1;32m ~~~~~~~^
+[0mWhile building module 'UIKit' imported from src/pch.h:3:
+While building module 'Symbols' imported from /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIImageView.h:14:
+In file included from <module-includes>:1:
+[1m/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/Symbols.framework/Headers/Symbols.h:8:9: [0m[0;1;31mfatal error: [0m[1mcould not build module 'Foundation'[0m
+    8 | #import <Foundation/Foundation.h>[0m
+      | [0;1;32m ~~~~~~~^
+[0mWhile building module 'UIKit' imported from src/pch.h:3:
+While building module 'FileProvider' imported from /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/UIKit.framework/Headers/NSFileProviderExtension.h:15:
+In file included from <module-includes>:1:
+In file included from /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/FileProvider.framework/Headers/FileProvider.h:16:
+[1m/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/FileProvider.framework/Headers/NSFileProviderDomain.h:8:9: [0m[0;1;31mfatal error: [0m[1mcould not build module 'Foundation'[0m
+    8 | #import <Foundation/Foundation.h>[0m
+      | [0;1;32m ~~~~~~~^
+[0mIn file included from src/math.c:1:
+In file included from src/hydra_math.h:3:
+[1msrc/pch.h:3:9: [0m[0;1;31mfatal error: [0m[1mcould not build module 'UIKit'[0m
+    3 | #import <UIKit/UIKit.h>[0m
+      | [0;1;32m ~~~~~~~^
+[0m25 errors generated.
+make[3]: *** [/Users/runner/work/bladfy/bladfy/hydraesp/frontend/.theos/obj/debug/arm64/src/math.c.9ac0ecbc.o] Error 1
+make[2]: *** [/Users/runner/work/bladfy/bladfy/hydraesp/frontend/.theos/obj/debug/arm64/HydraESP.dylib] Error 2
+make[1]: *** [internal-library-all_] Error 2
+make: *** [HydraESP.all.tweak.variables] Error 2
