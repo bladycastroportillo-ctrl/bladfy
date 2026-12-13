@@ -1,0 +1,70 @@
+name: build2
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+    env:
+      THEOS: ${{ github.workspace }}/theos
+      THEOS_PACKAGE_SCHEME: roothide
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Preparar fuentes
+        run: |
+          if [ -d hydraesp ]; then
+            echo "SRC=hydraesp" >> "$GITHUB_ENV"
+          else
+            echo "SRC=." >> "$GITHUB_ENV"
+          fi
+
+      - name: Instalar Theos (rootHide)
+        run: |
+          export HOMEBREW_NO_AUTO_UPDATE=1
+          brew install ldid xz dpkg
+          git clone --recursive --depth 1 https://github.com/roothide/theos.git "$THEOS"
+
+      - name: Compilar backend
+        run: |
+          set -o pipefail
+          {
+            echo "== diagnostico =="
+            uname -a
+            clang --version
+            xcrun --sdk iphoneos --show-sdk-path
+            which ldid dpkg make
+            ls "$THEOS/vendor/mod"
+            echo "SRC=$SRC THEOS=$THEOS"
+            echo "== make backend =="
+            make -C "$SRC/backend" clean all
+          } 2>&1 | tee build.log
+
+      - name: Compilar tweak
+        if: success()
+        run: |
+          set -o pipefail
+          make -C "$SRC/frontend" clean package 2>&1 | tee -a build.log
+
+      - name: Guardar log en el repo
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -f build.log
+          git commit -m "build log [skip ci]" || true
+          git push || true
+
+      - name: Subir artefactos
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hydraesp
+          path: |
+            **/backend/hydraesp
+            **/frontend/packages/*.deb
