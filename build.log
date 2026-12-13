@@ -1,0 +1,32 @@
+== diagnostico ==
+Darwin iad20-eo1205-fa236a34-78c0-4c2e-af89-0a56e376d48e-C67F49BFEAEC.local 25.6.0 Darwin Kernel Version 25.6.0: Mon Oct 12 00:39:04 PDT 2026; root:xnu-12377.161.15.701.48~2/RELEASE_ARM64_VMAPPLE arm64
+Apple clang version 21.0.0 (clang-2100.1.1.101)
+Target: arm64-apple-darwin25.6.0
+Thread model: posix
+InstalledDir: /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
+/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk
+/opt/homebrew/bin/ldid
+/opt/homebrew/bin/dpkg
+/usr/bin/make
+roothide
+rootless
+SRC=hydraesp THEOS=/Users/runner/work/bladfy/bladfy/theos
+== make backend ==
+[0;36m==> [1;39mCleaning…[m
+[0;36m==> [1;36mNotice:[m Build may be slow as Theos isn’t using all available CPU cores on this computer. Consider upgrading GNU Make: https://theos.dev/docs/parallel-building
+[1;31m> [1;3;39mMaking all for tool hydraesp…[m
+[0;32m==> [1;39mCompiling src/aim.c (arm64)…[m
+[1msrc/aim.c:110:33: [0m[0;1;31merror: [0m[1massigning to 'vec3_t' from incompatible type 'const hydra_vec3'[0m
+  110 |                 g_vel[slot].pos = ctx->players[i].pos;[0m
+      | [0;1;32m                                ^ ~~~~~~~~~~~~~~~~~~~
+[0m[1msrc/aim.c:116:25: [0m[0;1;31merror: [0m[1massigning to 'vec3_t' from incompatible type 'const hydra_vec3'[0m
+  116 |         g_vel[slot].pos = ctx->players[i].pos;[0m
+      | [0;1;32m                        ^ ~~~~~~~~~~~~~~~~~~~
+[0m[1msrc/aim.c:147:16: [0m[0;1;31merror: [0m[1minitializing 'vec3_t' with an expression of incompatible type 'const hydra_vec3'[0m
+  147 |         vec3_t bone = p->pos;[0m
+      | [0;1;32m               ^      ~~~~~~
+[0m3 errors generated.
+make[3]: *** [/Users/runner/work/bladfy/bladfy/hydraesp/backend/.theos/obj/debug/arm64/src/aim.c.272b8db9.o] Error 1
+make[2]: *** [/Users/runner/work/bladfy/bladfy/hydraesp/backend/.theos/obj/debug/arm64/hydraesp] Error 2
+make[1]: *** [internal-tool-all_] Error 2
+make: *** [hydraesp.all.tool.variables] Error 2
