@@ -1,0 +1,9 @@
+Package: com.hydra.esp
+Name: HydraESP
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: Kernel-level ESP overlay for PUBG Mobile Global/KR (iOS 17.1 rootHide)
+Maintainer: Hydra
+Author: Hydra
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000) | ellekit, firmware (>= 15.0)

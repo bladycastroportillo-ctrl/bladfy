@@ -1,0 +1,30 @@
+#pragma once
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdint.h>
+#include <stdbool.h>
+#include <stddef.h>
+#include <string.h>
+#include <strings.h>
+#include <unistd.h>
+#include <fcntl.h>
+#include <math.h>
+#include <errno.h>
+#include <dirent.h>
+#include <dlfcn.h>
+#include <limits.h>
+#include <time.h>
+#include <sys/stat.h>
+#include <sys/types.h>
+#include <sys/sysctl.h>
+#include <sys/socket.h>
+#include <arpa/inet.h>
+
+#include "protocol.h"
+#include "config.h"
+#include "jb.h"
+#include "memory.h"
+#include "game.h"
+#include "aim.h"
+#include "socket.h"

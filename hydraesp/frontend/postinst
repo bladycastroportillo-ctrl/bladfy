@@ -1,0 +1,14 @@
+#!/bin/sh
+
+PLIST=""
+for p in /Library/LaunchDaemons/com.hydra.esp.plist \
+         /var/jb/Library/LaunchDaemons/com.hydra.esp.plist; do
+    [ -f "$p" ] && PLIST="$p" && break
+done
+
+if [ -n "$PLIST" ]; then
+    launchctl unload "$PLIST" >/dev/null 2>&1 || true
+    launchctl load -w "$PLIST" >/dev/null 2>&1 || true
+fi
+
+exit 0
