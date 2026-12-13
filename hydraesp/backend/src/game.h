@@ -17,13 +17,14 @@ typedef struct {
     int32_t max;
 } TArray;
 
-typedef struct {
-    float x, y, z;
-} vec3_t;
-
-typedef struct {
-    float pitch, yaw, roll;
-} rot3_t;
+/*
+ * Alias a los tipos del protocolo: asi el paquete UDP, el motor y el
+ * aimbot comparten exactamente el mismo tipo y no hacen falta
+ * conversiones (antes eran structs distintos y el compilador los
+ * rechazaba).
+ */
+typedef hydra_vec3 vec3_t;
+typedef hydra_rot3 rot3_t;
 
 typedef struct {
     float health;
